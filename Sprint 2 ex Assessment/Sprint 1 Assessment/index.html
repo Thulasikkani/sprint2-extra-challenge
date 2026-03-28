@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management App</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-primary mb-4">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1">Task Manager</span>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- Task Form Section -->
+        <div class="card mb-5">
+            <div class="card-header bg-light">
+                <h4 class="mb-0">Add New Task</h4>
+            </div>
+            <div class="card-body">
+                <form id="taskForm" novalidate>
+                    <!-- Task Name -->
+                    <div class="mb-3">
+                        <label for="taskName" class="form-label">Task Name</label>
+                        <input type="text" class="form-control" id="taskName" required minlength="3">
+                        <div class="invalid-feedback">
+                            Please enter a task name (at least 3 characters).
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" rows="3" required minlength="5"></textarea>
+                        <div class="invalid-feedback">
+                            Please provide a description (at least 5 characters).
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Assigned To -->
+                        <div class="col-md-4 mb-3">
+                            <label for="assignedTo" class="form-label">Assigned To</label>
+                            <input type="text" class="form-control" id="assignedTo" required>
+                            <div class="invalid-feedback">
+                                Please specify who this task is assigned to.
+                            </div>
+                        </div>
+
+                        <!-- Due Date -->
+                        <div class="col-md-4 mb-3">
+                            <label for="dueDate" class="form-label">Due Date</label>
+                            <input type="date" class="form-control" id="dueDate" required>
+                            <div class="invalid-feedback">
+                                Please select a valid due date.
+                            </div>
+                        </div>
+
+                        <!-- Status -->
+                        <div class="col-md-4 mb-3">
+                            <label for="status" class="form-label">Status</label>
+                            <select class="form-select" id="status" required>
+                                <option value="" selected disabled>Choose status...</option>
+                                <option value="TODO">TODO</option>
+                                <option value="IN PROGRESS">IN PROGRESS</option>
+                                <option value="REVIEW">REVIEW</option>
+                                <option value="DONE">DONE</option>
+                            </select>
+                            <div class="invalid-feedback">
+                                Please select a status.
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Add Task</button>
+                    <div id="formAlert" class="mt-3"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Task List Section -->
+        <h3 class="mb-3">Tasks List</h3>
+        <div class="list-group mb-5" id="taskList">
+            <!-- Tasks will be rendered here dynamically by TaskManager -->
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
